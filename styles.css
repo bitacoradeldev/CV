@@ -1,31 +1,34 @@
-/* Reset básico */
+/* Basic Reset: Removes default browser styles for consistent cross-browser rendering. */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-
-  /*border: 1px dotted red;*/
 }
 
+/*
+  Root Variables: Defines global CSS variables for colors, fonts, and other properties.
+  This makes it easy to maintain a consistent design system and update values in one place.
+*/
 :root {
-  /* === Tipografía === */
+  /* Typography */
   --main-font: sans-serif;
 
-  /* Escala de tamaños de fuente (basada en 1rem = 16px) */
-  --font-size-base: 1rem; /* 16px - Texto principal, párrafos, listas */
-  --font-size-md: 1.25rem; /* 20px - Subtítulos (h4) */
-  --font-size-lg: 1.56rem; /*~25px - Títulos de sección (h3.section)*/
-  --font-size-xl: 1.95rem; /*~31px - Tu nombre (h2) */
-  --font-size-xxl: 2.44rem; /*~39px - Título del puesto (h1)  */
+  /* Font Size Scale (based on 1rem = 16px) */
+  --font-size-base: 1rem; /* 16px - Main text, paragraphs, lists */
+  --font-size-md: 1.25rem; /* 20px - Subtitles (h4) */
+  --font-size-lg: 1.56rem; /* ~25px - Section titles (h3.section) */
+  --font-size-xl: 1.95rem; /* ~31px - Your name (h2) */
+  --font-size-xxl: 2.44rem; /* ~39px - Job title (h1) */
 
-  /* Pesos de la fuente */
+  /* Font Weights */
   --font-weight-regular: 400;
   --font-weight-bold: 700;
 
-  /* Altura de línea para mejorar legibilidad */
+  /* Line Height for improved readability */
   --line-height-base: 1.6;
 }
 
+/* Body Styles: Sets basic styles for the entire page. */
 body {
   display: flex;
   font-family: var(--main-font);
@@ -36,6 +39,7 @@ body {
   min-height: 100dvh;
 }
 
+/* Container Styles: Defines the main content area of the CV. */
 .container {
   width: 100%;
   max-width: 800px;
@@ -45,7 +49,8 @@ body {
   flex-direction: column;
   gap: 30px;
 }
-/*---------------Header(encabezado)---------------*/
+
+/* Header Styles */
 .header {
   text-align: center;
   margin-bottom: 10px;
@@ -79,8 +84,7 @@ body {
   text-decoration: underline;
 }
 
-/*---------------Section(secciones)---------------*/
-
+/* Section Styles: Defines the layout and appearance of each section in the CV. */
 .section {
   border-bottom: 1px solid #eee;
   padding-bottom: 20px;
@@ -88,7 +92,7 @@ body {
 }
 
 .section:last-child {
-  border-bottom: none; /* Elimina la línea de la última sección */
+  border-bottom: none; /* Removes the bottom border from the last section */
   margin-bottom: 0;
   padding-bottom: 0;
 }
@@ -97,12 +101,11 @@ body {
   font-size: var(--font-size-lg);
   color: #000;
   margin-bottom: 15px;
-  display: inline-block; /* Para que la línea se ajuste al texto */
+  display: inline-block; /* Allows the bottom border to fit the text width */
   padding-bottom: 5px;
 }
 
-/*---------------Entradas de experiencia y proyectos---------------*/
-
+/* Entry Styles: Defines the layout for work experience, projects, and education entries. */
 .job-entry,
 .project-entry,
 .education-entry {
@@ -139,14 +142,13 @@ ul li {
   color: #555;
 }
 
-/*---------------Estilos para la sección de Skills---------------*/
-
+/* Skills Section Styles */
 .section p {
   margin-bottom: 0;
 }
 
-/*------Responsive Design con Media Queries(para pantallas más pequeñas)------*/
-
+/* Responsive Design with Media Queries */
+/* For tablets and smaller screens */
 @media (max-width: 768px) {
   body {
     padding: 15px;
@@ -170,6 +172,7 @@ ul li {
   }
 }
 
+/* For mobile phones */
 @media (max-width: 480px) {
   body {
     padding: 10px;
